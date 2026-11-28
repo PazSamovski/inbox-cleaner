@@ -30,6 +30,9 @@ log = logging.getLogger("stockbot")
 TZ = ZoneInfo(os.getenv("TZ_NAME", "Asia/Jerusalem"))
 ALLOWED = {int(x) for x in os.getenv("ALLOWED_CHAT_IDS", "").replace(" ", "").split(",") if x}
 DISCLAIMER = "<i>מידע טכני בלבד, לא ייעוץ השקעות.</i>"
+AFFILIATE_URL = os.getenv("AFFILIATE_URL", "").strip()
+PROMO = (f'\n\n📊 לגרפים מתקדמים והתראות: <a href="{html.escape(AFFILIATE_URL)}">TradingView</a> (קישור שותפים)'
+         if AFFILIATE_URL else "")
 store = Store()
 
 HELP = f"""<b>📈 בוט מגמות מניות</b>
@@ -128,7 +131,7 @@ async def analyze_and_reply(update: Update, ticker: str):
         return await msg.edit_text(f"שגיאה במשיכת נתונים: {html.escape(str(e))[:200]}")
     await msg.delete()
     await update.effective_message.reply_photo(png)
-    await send(update, format_analysis(a) + "\n\n" + DISCLAIMER)
+    await send(update, format_analysis(a) + "\n\n" + DISCLAIMER + PROMO)
 
 
 async def cmd_analyze(update: Update, ctx: ContextTypes.DEFAULT_TYPE):

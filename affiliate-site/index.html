@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradingView בעברית – המדריך למשקיע הישראלי</title>
+<meta name="description" content="מדריך מעשי בעברית ל-TradingView: איך לעקוב אחרי מניות בתל אביב ובוול סטריט, לזהות מגמות עם ממוצעים נעים, RSI ו-MACD, ואיזו תוכנית מתאימה לכם.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8fa;--card:#ffffff;--text:#1a1f2b;--muted:#5b6475;--line:#e3e6ec;
+  --brand:#2962ff;--brand-ink:#ffffff;--up:#089981;--down:#f23645;--soft:#eef3ff;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f131a;--card:#171c25;--text:#e8ebf1;--muted:#9aa3b5;--line:#272e3b;--soft:#1a2340;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Assistant,system-ui,sans-serif;font-size:18px;line-height:1.65}
+a{color:var(--brand)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+.disclosure{background:var(--soft);font-size:14px;color:var(--muted);padding:8px 0;text-align:center}
+header.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.2;margin:0 0 14px;font-weight:800}
+.hero p{font-size:20px;color:var(--muted);margin:0 auto 28px;max-width:640px}
+.cta{display:inline-block;background:var(--brand);color:var(--brand-ink);text-decoration:none;font-weight:700;padding:14px 28px;border-radius:10px;font-size:19px;transition:transform .1s}
+.cta:hover{transform:translateY(-1px)}
+.cta.ghost{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+.small{font-size:14px;color:var(--muted);margin-top:10px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin:0 0 18px;line-height:1.25}
+h3{margin:0 0 6px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card p{margin:0;color:var(--muted)}
+.icon{font-size:28px;margin-bottom:6px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 52px 18px 0}
+ol.steps li::before{content:counter(s);position:absolute;right:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:16px;direction:ltr;unicode-bidi:embed}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft)}
+.up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+.final{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px 20px;margin:36px 0}
+footer{padding:28px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.table-scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<div class="disclosure"><div class="wrap">
+גילוי נאות: חלק מהקישורים באתר הם קישורי שותפים. אם תירשמו דרכם, ייתכן שנקבל עמלה – ללא עלות נוספת עבורכם.
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <h1>TradingView בעברית:<br>המדריך המעשי למשקיע הישראלי</h1>
+  <p>איך לעקוב אחרי מניות בתל אביב ובוול סטריט, לזהות מגמות בעזרת ממוצעים נעים, RSI ו-MACD, ולקבל התראות – בלי לשבת מול המסך כל היום.</p>
+  <a class="cta aff" href="#" rel="sponsored noopener" target="_blank">פתחו חשבון TradingView בחינם ←</a>
+  <div class="small">יש גרסה חינמית. אין צורך בכרטיס אשראי כדי להתחיל.</div>
+</div></header>
+
+<main class="wrap">
+
+<section id="why">
+  <h2>למה TradingView?</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">📈</div><h3>גרפים מקצועיים</h3><p>עשרות אינדיקטורים מובנים, כלי שרטוט ותבניות – ישירות בדפדפן או באפליקציה.</p></div>
+    <div class="card"><div class="icon">🇮🇱</div><h3>גם בורסת תל אביב</h3><p>מניות ומדדי ת"א לצד מניות ארה"ב, קריפטו, מט"ח וסחורות – הכל במקום אחד.</p></div>
+    <div class="card"><div class="icon">🔔</div><h3>התראות חכמות</h3><p>התראה כשמניה חוצה ממוצע, כש-RSI נכנס לקנייה-יתר או כשהמחיר מגיע לרמה שהגדרתם.</p></div>
+    <div class="card"><div class="icon">🔍</div><h3>סורק מניות</h3><p>סינון מניות לפי שווי, תשואה, מכפילים ואינדיקטורים טכניים – כדי למצוא רעיונות חדשים.</p></div>
+  </div>
+</section>
+
+<section id="start">
+  <h2>מתחילים ב-5 צעדים</h2>
+  <ol class="steps">
+    <li><b>פותחים חשבון חינמי</b> – <a class="aff" href="#" rel="sponsored noopener" target="_blank">דרך הקישור הזה</a>. אפשר להירשם עם גוגל.</li>
+    <li><b>בונים רשימת מעקב</b> – מוסיפים את המניות שמעניינות אתכם, למשל <code>NASDAQ:AAPL</code> או <code>TASE:TEVA</code>.</li>
+    <li><b>מוסיפים ממוצעים נעים</b> – Indicators ← Moving Average. מומלץ 50 ו-200 ימים: מחיר מעל שניהם = מגמה חיובית לטווח ארוך.</li>
+    <li><b>מוסיפים RSI ו-MACD</b> – RSI מעל 70 מרמז על קנייה-יתר, מתחת ל-30 על מכירה-יתר. חציית MACD מעל קו האות מעידה על מומנטום מתחזק.</li>
+    <li><b>מגדירים התראה</b> – קליק ימני על הגרף ← Add Alert, ומקבלים הודעה לאפליקציה או למייל.</li>
+  </ol>
+</section>
+
+<section id="signals">
+  <h2>שליף: איך לקרוא את האותות הנפוצים</h2>
+  <div class="table-scroll"><table>
+    <tr><th>אות</th><th>מה זה אומר</th><th>כיוון</th></tr>
+    <tr><td>Golden Cross</td><td>ממוצע 50 חוצה מעל ממוצע 200</td><td class="up">חיובי, טווח ארוך</td></tr>
+    <tr><td>Death Cross</td><td>ממוצע 50 חוצה מתחת לממוצע 200</td><td class="down">שלילי, טווח ארוך</td></tr>
+    <tr><td>RSI מעל 70</td><td>המניה עלתה מהר – ייתכן תיקון</td><td class="down">זהירות</td></tr>
+    <tr><td>RSI מתחת ל-30</td><td>המניה ירדה מהר – ייתכן ריבאונד</td><td class="up">הזדמנות אפשרית</td></tr>
+    <tr><td>חציית MACD למעלה</td><td>המומנטום מתחזק</td><td class="up">חיובי, טווח קצר</td></tr>
+    <tr><td>נפח חריג</td><td>פי 2 ומעלה מהממוצע – משהו קורה</td><td>לבדוק חדשות</td></tr>
+  </table></div>
+  <p class="small">אף אינדיקטור אינו מנבא את העתיד. השתמשו בהם כדי לסנן ולהבין – לא כהבטחה.</p>
+</section>
+
+<section id="plans">
+  <h2>חינם או בתשלום?</h2>
+  <div class="grid">
+    <div class="card"><h3>הגרסה החינמית מספיקה אם…</h3><p>אתם משקיעים לטווח ארוך, בודקים את התיק פעם בשבוע, ומסתפקים במספר אינדיקטורים והתראות מצומצם על כל גרף.</p></div>
+    <div class="card"><h3>כדאי לשדרג אם…</h3><p>אתם צריכים יותר אינדיקטורים על אותו גרף, כמה גרפים במסך, יותר התראות, נתונים תוך-יומיים מהירים יותר או בלי פרסומות.</p></div>
+  </div>
+  <p>המחירים והמבצעים משתנים לאורך השנה (בעיקר סביב בלאק פריידיי). <a class="aff" href="#" rel="sponsored noopener" target="_blank">בדקו את המחירים העדכניים כאן</a>.</p>
+</section>
+
+<section id="bot">
+  <h2>בונוס: בוט טלגרם שמנתח מגמות בשבילכם</h2>
+  <p>שלחו לבוט סימול של מניה וקבלו ציון מגמה, גרף ממוצעים נעים / RSI / MACD, ודוח יומי על רשימת המעקב שלכם – בעברית.</p>
+  <a class="cta ghost" id="bot-link" href="#" rel="noopener" target="_blank">להצטרפות לבוט בטלגרם</a>
+</section>
+
+<section id="faq">
+  <h2>שאלות נפוצות</h2>
+  <details><summary>האם אפשר לקנות מניות דרך TradingView?</summary><p>TradingView היא בעיקר פלטפורמת ניתוח וגרפים. ניתן לחבר אליה חלק מהברוקרים, אבל רוב המשקיעים בישראל משתמשים בה לניתוח ומבצעים את הקנייה בבנק או בבית ההשקעות.</p></details>
+  <details><summary>יש בה מניות של הבורסה בתל אביב?</summary><p>כן. חפשו את שם המניה או את הסימול עם הקידומת <code>TASE:</code>.</p></details>
+  <details><summary>האפליקציה בעברית?</summary><p>הממשק זמין בשפות רבות; גם אם תבחרו באנגלית, המדריך הזה מסביר את המונחים החשובים.</p></details>
+  <details><summary>זה ייעוץ השקעות?</summary><p>לא. האתר מספק מידע כללי וחינוכי בלבד. מסחר במניות כרוך בסיכון, וכל החלטה היא באחריותכם.</p></details>
+</section>
+
+<div class="final">
+  <h2>מוכנים להתחיל?</h2>
+  <p>פותחים חשבון חינמי ב-2 דקות, ומתחילים לעקוב אחרי המגמות בעצמכם.</p>
+  <a class="cta aff" href="#" rel="sponsored noopener" target="_blank">לפתיחת חשבון TradingView ←</a>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  אתר זה הוא אתר עצמאי ואינו קשור ל-TradingView. TradingView הוא סימן מסחרי של בעליו.
+  התוכן הוא מידע כללי בלבד ואינו מהווה ייעוץ השקעות או תחליף לייעוץ המתחשב בנתונים ובצרכים של כל אדם.
+  חלק מהקישורים הם קישורי שותפים.
+</div></footer>
+
+<script>
+  // ==== הגדרות: הדביקו כאן את הקישורים שלכם ====
+  const AFFILIATE_URL = "https://www.tradingview.com/?aff_id=YOUR_ID"; // קישור השותפים שלכם
+  const BOT_URL = "https://t.me/YOUR_BOT_USERNAME";                   // הבוט שלכם בטלגרם
+  // ============================================
+  document.querySelectorAll("a.aff").forEach(a => a.href = AFFILIATE_URL);
+  document.getElementById("bot-link").href = BOT_URL;
+</script>
+</body>
+</html>
